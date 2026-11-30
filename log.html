@@ -12,33 +12,40 @@
   </style>
 </head>
 <body>
+  <p><a href="index.html">Home</a></p>
   <h1>Build Log</h1>
 
   <article>
     <h2>Session 1: November 30, 2026</h2>
     <dl>
       <dt>What was asked</dt>
-      <dd>How to set up the GitHub repository and AGENTS.md.</dd>
+      <dd>Set up the GitHub repository, AGENTS.md, the build log and a home page; publish the site; build the input interface for typing instructions or uploading a document.</dd>
 
       <dt>Tool and model</dt>
       <dd>Claude (claude.ai), Claude Sonnet 5.5.</dd>
 
       <dt>What came back</dt>
-      <dd>Setup steps, text for AGENTS.md, and this log page.</dd>
+      <dd>Setup steps, text for AGENTS.md, code for log.html and index.html, and app.html (typed input, .txt/.md upload, error messages).</dd>
 
       <dt>Who did what</dt>
-      <dd>Claude drafted the text and checked the repository. Sam created the repository and made the commits. No other teammates contributed this session.</dd>
+      <dd>Claude drafted the text and code and checked the repository files. Sam created the repository, made the commits and uploads, turned on GitHub Pages and tested the live app. No teammate contributions this session.</dd>
 
       <dt>What was checked</dt>
       <dd>
-        Claude downloaded the repository to check AGENTS.md:
-        <ol>
-          <li>Failed: the file was empty and named agents.md.</li>
-          <li>Failed: the text was correct, but the name was still lowercase.</li>
-          <li>Passed: the name and contents were correct.</li>
-        </ol>
-        AGENTS.md was created during this session, so whether the agent follows it in a new session is not checked.
+        <ul>
+          <li>AGENTS.md (Claude, downloaded repository): failed because the file was empty and named agents.md; failed again because the name was still lowercase; then passed.</li>
+          <li>First versions of log.html and index.html (Claude): passed filename and HTML tag checks.</li>
+          <li>GitHub Pages (Sam): the site did not open at first. After the Pages settings were set, Sam reported that it works. Claude could not load the live site.</li>
+          <li>app.html before upload (Claude, headless browser): passed seven cases: empty input, typed text, file only, text and file, PDF rejected, oversized file, blank file.</li>
+          <li>Uploaded app.html and home page link (Claude): passed; app.html matched the tested file.</li>
+          <li>Agent's claim that the app accepts typed text and reports that step generation is not connected (Sam, live site): passed with 7,028 and 12 typed characters.</li>
+          <li>Live file picker (Sam): did not allow choosing a PDF, which is the intended limit.</li>
+          <li>Not checked on the live site: empty input and uploading a file.</li>
+        </ul>
       </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Step generation, spreadsheet download, PDF support and the model comparison. AGENTS.md was created during this session, so whether the agent follows it in a new session is not checked.</dd>
     </dl>
   </article>
 </body>
