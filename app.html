@@ -21,8 +21,10 @@
     <label for="instructions">Instructions</label>
     <textarea id="instructions" rows="8"></textarea>
 
-    <label for="document">Document (.txt or .md, up to 100 KB)</label>
-    <input type="file" id="document" accept=".txt,.md">
+    <label for="document">Document (.pdf up to 5 MB; .txt or .md up to 100 KB)</label>
+    <input type="file" id="document" accept=".pdf,.txt,.md">
+
+    <p>Files are read in your browser and are not uploaded. Scanned pages and photos cannot be read.</p>
 
     <div><button type="submit">Create steps</button></div>
   </form>
@@ -30,9 +32,31 @@
   <p id="status" role="status"></p>
 
   <script>
-    const MAX_BYTES = 100 * 1024;
+    const MAX_TEXT_BYTES = 100 * 1024;
+    const MAX_PDF_BYTES = 5 * 1024 * 1024;
+    // PDF.js is a free, open-source PDF reader. It is loaded only when a PDF is chosen.
+    const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/';
     const form = document.getElementById('taskForm');
     const status = document.getElementById('status');
+    const button = form.querySelector('button');
+
+    async function readPdf(file) {
+      const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+      const task = pdfjs.getDocument({ data: await file.arrayBuffer() });
+      try {
+        const pdf = await task.promise;
+        const pages = [];
+        for (let number = 1; number <= pdf.numPages; number++) {
+          const page = await pdf.getPage(number);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(item => item.str + (item.hasEOL ? '\n' : '')).join(''));
+        }
+        return pages.join('\n').trim();
+      } finally {
+        await task.destroy();
+      }
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -41,18 +65,29 @@
       let fileText = '';
 
       if (file) {
-        if (!/\.(txt|md)$/i.test(file.name)) {
-          status.textContent = 'Please choose a .txt or .md file.';
+        const isPdf = /\.pdf$/i.test(file.name);
+        if (!isPdf && !/\.(txt|md)$/i.test(file.name)) {
+          status.textContent = 'Please choose a .pdf, .txt or .md file.';
           return;
         }
-        if (file.size > MAX_BYTES) {
-          status.textContent = 'That file is larger than 100 KB.';
+        if (file.size > (isPdf ? MAX_PDF_BYTES : MAX_TEXT_BYTES)) {
+          status.textContent = 'That file is larger than ' + (isPdf ? '5 MB.' : '100 KB.');
           return;
         }
+        status.textContent = 'Reading file...';
+        button.disabled = true;
         try {
-          fileText = (await file.text()).trim();
+          fileText = isPdf ? await readPdf(file) : (await file.text()).trim();
         } catch (error) {
-          status.textContent = 'The file could not be read.';
+          status.textContent = error.name === 'PasswordException'
+            ? 'That PDF is password-protected.'
+            : 'The file could not be read.';
+          return;
+        } finally {
+          button.disabled = false;
+        }
+        if (isPdf && !fileText) {
+          status.textContent = 'No selectable text was found in that PDF. It may be a scan.';
           return;
         }
       }
