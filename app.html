@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web App - Task to Steps</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    label { display: block; font-weight: bold; margin-top: 1.25rem; }
+    textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; }
+    button { font: inherit; padding: 0.5rem 1rem; margin-top: 1.25rem; }
+    #status { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">Home</a></p>
+  <h1>Task to Steps</h1>
+  <p>Type your instructions, upload a document, or both.</p>
+
+  <form id="taskForm">
+    <label for="instructions">Instructions</label>
+    <textarea id="instructions" rows="8"></textarea>
+
+    <label for="document">Document (.txt or .md, up to 100 KB)</label>
+    <input type="file" id="document" accept=".txt,.md">
+
+    <div><button type="submit">Create steps</button></div>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <script>
+    const MAX_BYTES = 100 * 1024;
+    const form = document.getElementById('taskForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const typed = document.getElementById('instructions').value.trim();
+      const file = document.getElementById('document').files[0];
+      let fileText = '';
+
+      if (file) {
+        if (!/\.(txt|md)$/i.test(file.name)) {
+          status.textContent = 'Please choose a .txt or .md file.';
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          status.textContent = 'That file is larger than 100 KB.';
+          return;
+        }
+        try {
+          fileText = (await file.text()).trim();
+        } catch (error) {
+          status.textContent = 'The file could not be read.';
+          return;
+        }
+      }
+
+      if (!typed && !fileText) {
+        status.textContent = 'Add instructions or a document with text in it.';
+        return;
+      }
+
+      status.textContent =
+        'Input received: ' + typed.length + ' typed characters, ' +
+        fileText.length + ' document characters.\n' +
+        'Step generation is not connected yet.';
+    });
+  </script>
+</body>
+</html>
