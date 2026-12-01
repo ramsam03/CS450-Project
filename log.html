@@ -19,13 +19,13 @@
     <h2>Session 1: November 30, 2026</h2>
     <dl>
       <dt>What was asked</dt>
-      <dd>Set up the GitHub repository, AGENTS.md, the build log and a home page; publish the site; build the input interface for typing instructions or uploading a document.</dd>
+      <dd>Set up the GitHub repository, AGENTS.md, the build log and a home page; publish the site; build the input interface for typing instructions or uploading a document; add PDF upload; compare free ways to generate steps.</dd>
 
       <dt>Tool and model</dt>
       <dd>Claude (claude.ai), Claude Sonnet 5.5.</dd>
 
       <dt>What came back</dt>
-      <dd>Setup steps, text for AGENTS.md, code for log.html and index.html, and app.html (typed input, .txt/.md upload, error messages).</dd>
+      <dd>Setup steps, text for AGENTS.md, code for log.html and index.html, app.html (typed input, .txt/.md upload, error messages), PDF reading added to app.html, and three options for generating steps.</dd>
 
       <dt>Who did what</dt>
       <dd>Claude drafted the text and code and checked the repository files. Sam created the repository, made the commits and uploads, turned on GitHub Pages and tested the live app. No teammate contributions this session.</dd>
@@ -39,13 +39,45 @@
           <li>app.html before upload (Claude, headless browser): passed seven cases: empty input, typed text, file only, text and file, PDF rejected, oversized file, blank file.</li>
           <li>Uploaded app.html and home page link (Claude): passed; app.html matched the tested file.</li>
           <li>Agent's claim that the app accepts typed text and reports that step generation is not connected (Sam, live site): passed with 7,028 and 12 typed characters.</li>
-          <li>Live file picker (Sam): did not allow choosing a PDF, which is the intended limit.</li>
-          <li>Not checked on the live site: empty input and uploading a file.</li>
+          <li>Live file picker (Sam): did not allow choosing a PDF, which was the intended limit at that point.</li>
+          <li>app.html with PDF upload (Claude, headless browser, local copy of PDF.js): passed 13 cases, including one-page and two-page PDFs, image-only, password-protected, corrupt and oversized files.</li>
+          <li>Not checked on the live site: empty input, uploading a file and loading PDF.js.</li>
         </ul>
       </dd>
 
       <dt>Not done yet</dt>
-      <dd>Step generation, spreadsheet download, PDF support and the model comparison. AGENTS.md was created during this session, so whether the agent follows it in a new session is not checked.</dd>
+      <dd>At the end of this session: step generation, spreadsheet download and the model comparison. AGENTS.md was created during this session, so whether the agent follows it in a new session is not checked.</dd>
+    </dl>
+  </article>
+
+  <article>
+    <h2>Session 2: November 30, 2026 (evening)</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Generate steps with the Gemini API through a Cloudflare Worker, connect the app to it, and update the project files.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Sonnet 5.5, for code and instructions. The app is set up to call the Gemini API (gemini-3.8-flash) through Cloudflare Workers.</dd>
+
+      <dt>What came back</dt>
+      <dd>Setup steps, Worker code, an updated app.html with a privacy notice and a steps table, and new text for AGENTS.md.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Claude wrote and tested the code and checked the repository. Sam created the API key and the Worker, added the secret, deployed the code and updated app.html. No teammate contributions this session.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Worker code (Claude, simulated Gemini reply): passed 11 local cases, including wrong origin, empty input, long input and service errors.</li>
+          <li>Agent's claim that opening the deployed Worker directly is refused (Sam, browser): passed; the expected message appeared.</li>
+          <li>Updated app.html (Claude, headless browser, simulated Worker): passed, including the steps table, error messages and showing AI output as plain text.</li>
+          <li>Uploaded app.html (Claude, downloaded repository): passed; it matched the tested file.</li>
+          <li>Not checked: a real Gemini response on the live site, and the API key secret.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Spreadsheet download, model comparison, limits note and attribution. This session continued in the same chat and AGENTS.md was not attached to a new one, so whether the agent follows it across sessions is not checked.</dd>
     </dl>
   </article>
 </body>
