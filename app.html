@@ -10,6 +10,9 @@
     textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; }
     button { font: inherit; padding: 0.5rem 1rem; margin-top: 1.25rem; }
     #status { white-space: pre-wrap; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: top; }
   </style>
 </head>
 <body>
@@ -24,14 +27,28 @@
     <label for="document">Document (.pdf up to 5 MB; .txt or .md up to 100 KB)</label>
     <input type="file" id="document" accept=".pdf,.txt,.md">
 
-    <p>Files are read in your browser and are not uploaded. Scanned pages and photos cannot be read.</p>
+    <p>Files are opened in your browser. When you click Create steps, your typed text and the text from your document are sent to Google's Gemini AI through our Cloudflare service. On the free tier, Google may use this content to improve its products, and human reviewers may read it. Do not include private or personal information.</p>
+    <p>Scanned pages and photos cannot be read. Combined text limit: 30,000 characters.</p>
 
     <div><button type="submit">Create steps</button></div>
   </form>
 
   <p id="status" role="status"></p>
 
+  <section id="result" hidden>
+    <h2 id="resultTitle"></h2>
+    <p>AI-generated. Check the steps against your original instructions.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <script>
+    const WORKER_URL = 'https://task-to-steps.streetsam88.workers.dev';
+    const MAX_CHARS = 30000;
     const MAX_TEXT_BYTES = 100 * 1024;
     const MAX_PDF_BYTES = 5 * 1024 * 1024;
     // PDF.js is a free, open-source PDF reader. It is loaded only when a PDF is chosen.
@@ -58,8 +75,24 @@
       }
     }
 
+    // textContent shows AI output as plain text, never as HTML.
+    function showSteps(plan) {
+      document.getElementById('resultTitle').textContent = plan.title;
+      const rows = document.getElementById('rows');
+      rows.replaceChildren();
+      plan.steps.forEach((step, index) => {
+        const row = rows.insertRow();
+        for (const value of [index + 1, step.action, step.details]) {
+          row.insertCell().textContent = value;
+        }
+      });
+      document.getElementById('result').hidden = false;
+    }
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (button.disabled) return;
+      document.getElementById('result').hidden = true;
       const typed = document.getElementById('instructions').value.trim();
       const file = document.getElementById('document').files[0];
       let fileText = '';
@@ -97,10 +130,32 @@
         return;
       }
 
-      status.textContent =
-        'Input received: ' + typed.length + ' typed characters, ' +
-        fileText.length + ' document characters.\n' +
-        'Step generation is not connected yet.';
+      if (typed.length + fileText.length > MAX_CHARS) {
+        status.textContent = 'Input is too long. The limit is 30,000 characters.';
+        return;
+      }
+
+      status.textContent = 'Creating steps... this can take a minute.';
+      button.disabled = true;
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ instructions: typed, document: fileText }),
+          signal: AbortSignal.timeout(90000)
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          status.textContent = data.error || 'Steps could not be created.';
+          return;
+        }
+        showSteps(data);
+        status.textContent = data.steps.length + ' steps created.';
+      } catch (error) {
+        status.textContent = 'Could not get a response from the step service. Try again.';
+      } finally {
+        button.disabled = false;
+      }
     });
   </script>
 </body>
