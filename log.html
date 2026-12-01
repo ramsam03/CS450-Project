@@ -46,4 +46,82 @@
           <li>Uploaded app.html and home page link (Claude): passed; app.html matched the tested file.</li>
           <li>Agent's claim that the app accepts typed text and reports that step generation is not connected (Sam, live site): passed with 7,028 and 12 typed characters.</li>
           <li>Live file picker (Sam): did not allow choosing a PDF, which was the intended limit at that point.</li>
-          <li>app.html with PDF
+          <li>app.html with PDF upload (Claude, headless browser, local copy of PDF.js): passed 13 cases, including one-page and two-page PDFs, image-only, password-protected, corrupt and oversized files.</li>
+          <li>Not checked on the live site: empty input, uploading a file and loading PDF.js.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>At the end of this session: step generation, spreadsheet download and the model comparison. AGENTS.md was created during this session, so whether the agent follows it in a new session is not checked.</dd>
+    </dl>
+  </article>
+
+  <article>
+    <h2>Session 2: November 30, 2026 (evening)</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Generate steps with the Gemini API through a Cloudflare Worker, connect the app to it, fix live errors, update the project files, and restyle the site in blue and white with tabs.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Sonnet 5.5, for code and instructions. The app is set up to call the Gemini API (gemini-3.8-flash) through Cloudflare Workers.</dd>
+
+      <dt>What came back</dt>
+      <dd>Setup steps, Worker code (later updated to log Gemini errors and to try gemini-3.5-flash-lite if gemini-3.8-flash is overloaded), an updated app.html with a privacy notice and a steps table, new text for AGENTS.md, and a shared style.css with tab navigation on every page.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Claude wrote and tested the code and checked the repository. Sam created the API key and the Worker, added the secret, deployed the code, updated the site files, read the Worker logs, tested the live app and chose the color scheme and tab layout. No teammate contributions this session.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Worker code (Claude, simulated Gemini reply): passed 11 local cases, including wrong origin, empty input, long input and service errors.</li>
+          <li>Agent's claim that opening the deployed Worker directly is refused (Sam, browser): passed; the expected message appeared.</li>
+          <li>Updated app.html (Claude, headless browser, simulated Worker): passed, including the steps table, error messages and showing AI output as plain text.</li>
+          <li>Uploaded app.html (Claude, downloaded repository): passed; it matched the tested file.</li>
+          <li>Live app with the class activity PDF (Sam, private window): failed with "The AI service returned an error." The cause was not captured.</li>
+          <li>Next attempt with error logging on (Sam, Worker logs): failed; Gemini returned status 503, "This model is currently experiencing high demand." Sam was asked to use the sandwich text for this attempt; the input was not confirmed.</li>
+          <li>Agent's claim that adding a backup model would fix the error (Sam, live app, "Make a peanut butter and jelly sandwich"): the first try still failed with "The AI service returned an error," cause not captured. The same prompt then passed with 6 steps that Sam judged sensible and in order. Which model answered was not recorded.</li>
+          <li>Live app with the class activity PDF, after a refresh (Sam): passed with 5 steps in a sensible order.</li>
+          <li>Restyled pages (Claude, headless browser screenshots at desktop and phone widths): passed; no sideways scrolling and the current tab is highlighted.</li>
+          <li>Restyled files in the repository (Claude): Sam's first pasted log.html had a header inside the head section, the wrong tab highlighted and no stylesheet link; after the corrected version was committed, all four files matched the tested design.</li>
+          <li>Not checked: whether the backup model has been used, and the API key secret.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Spreadsheet download, model comparison, limits note and attribution. The AGENTS.md update was drafted but not committed. This session continued in the same chat and AGENTS.md was not attached to a new one, so whether the agent follows it across sessions is not checked.</dd>
+    </dl>
+  </article>
+
+  <article>
+    <h2>Session 3: November 30, 2026 (night)</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Explain the model comparison, publish the comparison task and success check before any model runs, and update the build log.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5. Sam switched the chat from Claude Sonnet 5.5 at the start of this session.</dd>
+
+      <dt>What came back</dt>
+      <dd>comparison.html with the task, request, method and six-part success check; a Comparison tab on every page; this log update; updated AGENTS.md text; and a teammate task guide, which Sam copied into a Google Doc to share with the group.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Claude proposed the request and checks and wrote the page. Sam approved the six checks, chose Claude, ChatGPT and Gemini as the three products, and committed the files. Sam assigned the nine model runs to a groupmate; they have not started yet.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>comparison.html at phone width (Claude, headless browser): failed at first because the request box made the page scroll sideways; passed after the box was set to wrap text.</li>
+          <li>comparison.html and the updated tabs (Claude, headless browser): passed HTML tag checks; the Comparison tab is highlighted on its own page and links from the other pages.</li>
+          <li>Committed files (Claude, downloaded repository): failed at first because index.html and app.html still showed "Comparison (soon)"; passed after Sam fixed both. All six files, including the updated AGENTS.md, then matched the tested versions.</li>
+          <li>Not checked: the comparison page on the live site.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>The nine comparison runs, judging, results and conclusion; the judging test page; spreadsheet download; limits note; attribution; concepts page.</dd>
+    </dl>
+  </article>
+  </main>
+</body>
+</html>
