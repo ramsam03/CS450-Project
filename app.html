@@ -9,7 +9,18 @@
   </style>
 </head>
 <body>
-  <p><a href="index.html">Home</a></p>
+    <header>
+    <p>Task to Steps</p>
+    <nav aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="app.html" aria-current="page">Web app</a>
+      <span>Comparison (soon)</span>
+      <a href="log.html">Build log</a>
+      <span>Limits (soon)</span>
+      <span>Attribution (soon)</span>
+    </nav>
+  </header>
+  <main>
   <h1>Task to Steps</h1>
   <p>Type your instructions, upload a document, or both.</p>
 
@@ -38,7 +49,7 @@
       </table>
     </div>
   </section>
-
+  </main>
   <script>
     const WORKER_URL = 'https://task-to-steps.streetsam88.workers.dev';
     const MAX_CHARS = 30000;
