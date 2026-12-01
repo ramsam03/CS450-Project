@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Comparison - Task to Steps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>Task to Steps</p>
+    <nav aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="app.html">Web app</a>
+      <a href="comparison.html" aria-current="page">Comparison</a>
+      <a href="log.html">Build log</a>
+      <span>Limits (soon)</span>
+      <span>Attribution (soon)</span>
+    </nav>
+  </header>
+  <main>
+  <h1>Model Comparison</h1>
+  <p><strong>Status:</strong> The task and success check were published on November 30, 2026, before any model was run. Results will be added after the runs.</p>
+
+  <h2>Task</h2>
+  <p>Ask each model to write the code for our app's spreadsheet download: a function that turns the generated steps into a CSV file.</p>
+
+  <h2>Models and products</h2>
+  <table>
+    <thead><tr><th>Product</th><th>Lab</th><th>Model</th></tr></thead>
+    <tbody>
+      <tr><td>Claude (free plan)</td><td>Anthropic</td><td>To be recorded at the time of the runs</td></tr>
+      <tr><td>ChatGPT (free plan)</td><td>OpenAI</td><td>To be recorded at the time of the runs</td></tr>
+      <tr><td>Gemini (free plan)</td><td>Google</td><td>To be recorded at the time of the runs</td></tr>
+    </tbody>
+  </table>
+  <p>The product is the app we type into. The model is the AI system the product uses, which can change over time, so the exact model name is recorded for every run.</p>
+
+  <h2>Method</h2>
+  <ul>
+    <li>The same request, with no added context, is pasted into a new chat for every run.</li>
+    <li>Memory, custom instructions and earlier chats are turned off or not used.</li>
+    <li>Each model is run three times: nine runs in total.</li>
+    <li>Outputs are saved as run-01 to run-09 in shuffled order. The person running the models keeps the key private until judging is finished.</li>
+    <li>The judge tests each output in a real browser and spreadsheet against the checks below, without knowing which model wrote it. A model's claim that its code works is not accepted as a pass.</li>
+  </ul>
+
+  <h2>Request</h2>
+  <pre style="white-space: pre-wrap;">Write a JavaScript function named downloadSteps(plan) that runs in a web
+browser and downloads a spreadsheet file. Use no libraries.
+
+plan looks like:
+{ "title": "Example", "steps": [ { "action": "...", "details": "..." } ] }
+
+Requirements:
+- Download a CSV file named task-steps.csv.
+- The header row is: Step,Action,Details
+- Add one row per step, numbered from 1, in the original order.
+- Commas, double quotes and line breaks inside text must stay in their cell.
+- Accented characters and emoji must display correctly when opened in Excel.
+- Text beginning with =, +, - or @ must not run as a spreadsheet formula.
+
+Return only the code.</pre>
+
+  <h2>Success check</h2>
+  <p>Each check is pass or fail. A run succeeds only if it passes all six.</p>
+  <table>
+    <thead><tr><th>#</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Calling the function downloads task-steps.csv with no errors.</td></tr>
+      <tr><td>2</td><td>The header is exactly Step, Action, Details.</td></tr>
+      <tr><td>3</td><td>Every step appears once, numbered from 1, in order.</td></tr>
+      <tr><td>4</td><td>Commas, quotes and line breaks stay in the correct cell.</td></tr>
+      <tr><td>5</td><td>Accented characters and emoji display correctly in Excel.</td></tr>
+      <tr><td>6</td><td>Text starting with =, +, - or @ does not run as a formula.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Results</h2>
+  <p>Not run yet.</p>
+
+  <h2>Conclusion</h2>
+  <p>Not written yet. It will apply only to this task, under these conditions, and will not claim which model is best in general.</p>
+  </main>
+</body>
+</html>
