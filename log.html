@@ -127,16 +127,16 @@
     <h2>Session 4: December 2, 2026</h2>
     <dl>
       <dt>What was asked</dt>
-      <dd>Build a judging test page for the model comparison, add it to the site, and list what Luke needs to judge the nine runs.</dd>
+      <dd>Build a judging test page for the model comparison, add it to the site, and list what Teammate B needs to judge the nine runs.</dd>
 
       <dt>Tool and model</dt>
       <dd>Claude (claude.ai), Claude Opus 5.5.</dd>
 
       <dt>What came back</dt>
-      <dd>judge.html, which runs any pasted downloadSteps code on the same five-step sample plan, shows errors, the downloaded file name and the file contents, and lists the expected spreadsheet; plus a list of what to send Luke.</dd>
+      <dd>judge.html, which runs any pasted downloadSteps code on the same five-step sample plan, shows errors, the downloaded file name and the file contents, and lists the expected spreadsheet; plus a list of what to send Teammate B.</dd>
 
       <dt>Who did what</dt>
-      <dd>Jake completed the nine model runs and delivered run_01.txt to run_09.txt. Claude wrote and tested judge.html. Sam committed it, fixed the broken first upload, and prepared and sent the judging materials to Luke. Claude did not run or score the nine run files, so that judging stays with Luke.</dd>
+      <dd>[Teammate A's name] completed the nine model runs and delivered run_01.txt to run_09.txt. Claude wrote and tested judge.html. Sam committed it, fixed the broken first upload and prepared the judging materials for [Teammate B's name]. Claude did not run or score the nine run files, so that judging stays with Teammate B.</dd>
 
       <dt>What was checked</dt>
       <dd>
@@ -144,7 +144,7 @@
           <li>judge.html (Claude, headless browser, seven code samples Claude wrote, not the run files): passed; it reported a working download named task-steps.csv, a runtime error, a syntax error, a missing downloadSteps function, code that never downloads, code wrapped in extra text, and an empty box. It did not scroll sideways at phone width.</li>
           <li>The sample plan was described as four steps before the runs; it was changed to five so all four formula characters in check 6 are tested. The published request and checks did not change.</li>
           <li>First committed judge.html (Claude, downloaded repository): failed; the pasted code was cut off near an emoji in the sample plan. After Sam uploaded the file instead of pasting it, it matched the tested file exactly.</li>
-          <li>Not checked: judge.html on the live site, and whether the private key has stayed with Jake.</li>
+          <li>Not checked: judge.html on the live site, and whether the private key has stayed with Teammate A.</li>
         </ul>
       </dd>
 
@@ -166,7 +166,7 @@
       <dd>attribution.html (AI used to build the site, AI inside the app, AI in the model comparison, what people did, what the group does not claim); an Attribution tab linked on every page; an AGENTS.md update; this log entry. After review, the attribution page and AGENTS.md were corrected.</dd>
 
       <dt>Who did what</dt>
-      <dd>Claude read the existing pages and the build log, wrote the draft from what they record, and ran the checks below. Sam asked for the draft. Claude also updated AGENTS.md to list the new page without being asked. A second Claude chat reviewed the files and wrote the corrections. Sam brought the files to the review and committed the corrected versions. No teammate contributions this session. The teammate names were left as placeholders; Sam supplied them in Session 6.</dd>
+      <dd>Claude read the existing pages and the build log, wrote the draft from what they record, and ran the checks below. Sam asked for the draft. Claude also updated AGENTS.md to list the new page without being asked. A second Claude chat reviewed the files and wrote the corrections. Sam brought the files to the review and committed the corrected versions. No teammate contributions this session. The names of the teammate who ran the nine comparison runs and the teammate who judges them are left as placeholders on the page for the group to fill in.</dd>
 
       <dt>What was checked</dt>
       <dd>
@@ -182,42 +182,7 @@
       </dd>
 
       <dt>Not done yet</dt>
-      <dd>Group review of the attribution draft; judging, comparison results and conclusion; spreadsheet download; limits note.</dd>
-    </dl>
-  </article>
-
-  <article>
-    <h2>Session 6: December 2, 2026 (afternoon)</h2>
-    <dl>
-      <dt>What was asked</dt>
-      <dd>Check that the corrected files reached the repository, test the live site, and fill in the teammate names.</dd>
-
-      <dt>Tool and model</dt>
-      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat, using the built-in browser in the Claude desktop app on Sam's computer.</dd>
-
-      <dt>What came back</dt>
-      <dd>Repository and live-site check results, and updated attribution.html and log.html with the teammate names.</dd>
-
-      <dt>Who did what</dt>
-      <dd>Sam committed the corrected files by pasting them after the GitHub upload stalled, tested the live site himself and supplied the teammate names. Claude compared the repository with the tested files and ran the live checks below. Jake ran the comparison runs and Luke is judging them; Owen is assigned the limits note. No new teammate work this session.</dd>
-
-      <dt>What was checked</dt>
-      <dd>
-        <ul>
-          <li>GitHub upload of seven files (Sam): failed; it stalled and nothing reached the repository. Sam pasted the changes instead.</li>
-          <li>Committed files (Claude, downloaded repository): passed; six files matched the corrected versions exactly, and log.html differed only by one blank line.</li>
-          <li>Live site, all six pages (Claude, built-in browser): passed; each loads, every page has the same tabs, and the current tab is highlighted.</li>
-          <li>Live attribution page at phone width (Claude): passed; three tables, no sideways scrolling.</li>
-          <li>Live judging page (Claude): passed; the sample plan and expected spreadsheet show five steps with accents and emoji intact.</li>
-          <li>Live web app, empty input (Claude): passed; "Add instructions or a document with text in it."</li>
-          <li>Live web app, .txt upload (Claude): passed; a short file about watering a houseplant returned 3 sensible steps. The file was attached by script, so the Choose file button was not tested by Claude.</li>
-          <li>Sam's own live check of the same pages: Sam reported that everything passed.</li>
-          <li>Not checked: that the layer names match the course's definitions; group review of the attribution page.</li>
-        </ul>
-      </dd>
-
-      <dt>Not done yet</dt>
-      <dd>Luke's judging (due Thursday, December 3, 9:00 p.m.), the comparison results and conclusion, spreadsheet download, Owen's limits note (due Monday, December 7), and the concepts page.</dd>
+      <dd>Group review of the attribution draft and the two teammate names; judging, comparison results and conclusion; spreadsheet download; limits note. Teammate names on the attribution page.</dd>
     </dl>
   </article>
   </main>
