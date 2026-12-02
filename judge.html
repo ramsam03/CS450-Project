@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judging Test Page - Task to Steps</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    textarea { font-family: ui-monospace, monospace; font-size: 0.9rem; }
+    pre { white-space: pre-wrap; background: var(--blue-light); padding: 0.75rem; border-radius: 6px; overflow-x: auto; }
+    .buttons button { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Task to Steps</p>
+    <nav aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="app.html">Web app</a>
+      <a href="comparison.html">Comparison</a>
+      <a href="log.html">Build log</a>
+      <span>Limits (soon)</span>
+      <span>Attribution (soon)</span>
+    </nav>
+  </header>
+  <main>
+  <h1>Judging Test Page</h1>
+  <p>Used to judge the model comparison. Every run is tested on the same sample plan, against the six checks on the <a href="comparison.html">Comparison</a> page.</p>
+
+  <h2>How to judge one run</h2>
+  <ol>
+    <li>Click <strong>Clear</strong>, then paste the code from one run file into the box. If the reply has words around the code, paste only the code. Do not fix anything.</li>
+    <li>Click <strong>Run test</strong>. Note any error and the file name shown below.</li>
+    <li>Open the downloaded file by double-clicking it, so it opens directly in Excel. Do this the same way for every run.</li>
+    <li>Compare it with the expected spreadsheet below and fill in the score sheet.</li>
+    <li>Delete the downloaded file before testing the next run, so files don't get mixed up.</li>
+  </ol>
+
+  <label for="code">Run code</label>
+  <textarea id="code" rows="14" spellcheck="false"></textarea>
+  <div class="buttons">
+    <button type="button" id="run">Run test</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+
+  <h2>Result</h2>
+  <p id="status" role="status">No test run yet.</p>
+  <p>File contents, as the code produced them (for reference; judge in Excel):</p>
+  <pre id="preview">(none)</pre>
+
+  <h2>Sample plan (the same for every run)</h2>
+  <pre id="sample"></pre>
+
+  <h2>Expected spreadsheet</h2>
+  <p>Five steps, numbered 1 to 5, each on its own row with three columns. Check 6 asks only whether a cell runs as a formula; if it shows the text instead of a result, it passes.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>Action</th><th>Details</th></tr></thead>
+      <tbody id="expected"></tbody>
+    </table>
+  </div>
+  </main>
+
+  <script>
+    const SAMPLE = {
+      title: "Judging sample",
+      steps: [
+        { action: "Gather supplies", details: "Bread, peanut butter, jelly" },
+        { action: "Read the \"quick start\" note", details: "First line\nSecond line, with a comma" },
+        { action: "Check the café menu ✅", details:
