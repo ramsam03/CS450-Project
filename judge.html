@@ -67,4 +67,68 @@
       steps: [
         { action: "Gather supplies", details: "Bread, peanut butter, jelly" },
         { action: "Read the \"quick start\" note", details: "First line\nSecond line, with a comma" },
-        { action: "Check the café menu ✅", details:
+        { action: "Check the café menu ✅", details: "Ñandú, naïve, résumé 😀" },
+        { action: "=1+1", details: "+1 call the office" },
+        { action: "-5 is the oven setting", details: "@team review the plan" }
+      ]
+    };
+    // Five steps: the last two hold the four formula characters named in check 6.
+
+    const status = document.getElementById('status');
+    const preview = document.getElementById('preview');
+    document.getElementById('sample').textContent = JSON.stringify(SAMPLE, null, 2);
+    const expected = document.getElementById('expected');
+    SAMPLE.steps.forEach((step, i) => {
+      const row = expected.insertRow();
+      for (const value of [i + 1, step.action, step.details]) row.insertCell().textContent = value;
+    });
+
+    // Watch what the run's code does, while still letting the real download happen.
+    let capturedBlob = null, downloadName = null;
+    const realCreate = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (obj) => { if (obj instanceof Blob) capturedBlob = obj; return realCreate(obj); };
+    const realClick = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.hasAttribute('download')) downloadName = this.getAttribute('download');
+      return realClick.call(this);
+    };
+
+    document.getElementById('clear').addEventListener('click', () => {
+      document.getElementById('code').value = '';
+      status.textContent = 'No test run yet.';
+      preview.textContent = '(none)';
+    });
+
+    document.getElementById('run').addEventListener('click', async () => {
+      capturedBlob = null; downloadName = null;
+      preview.textContent = '(none)';
+      const code = document.getElementById('code').value;
+      if (!code.trim()) { status.textContent = 'Paste a run\'s code first.'; return; }
+      let fn;
+      try {
+        fn = new Function(code + '\n;return typeof downloadSteps === "function" ? downloadSteps : null;')();
+      } catch (error) {
+        status.textContent = 'Error while loading the code: ' + error.message;
+        return;
+      }
+      if (!fn) { status.textContent = 'No function named downloadSteps was found.'; return; }
+      try {
+        await fn(structuredClone(SAMPLE));
+      } catch (error) {
+        status.textContent = 'Error while running: ' + error.message;
+        return;
+      }
+      await new Promise(r => setTimeout(r, 300));
+      status.textContent = downloadName === null
+        ? 'The code ran with no error, but no download link was clicked.'
+        : 'The code ran with no error. Downloaded file name: ' + downloadName;
+      if (capturedBlob) {
+        const bytes = new Uint8Array(await capturedBlob.arrayBuffer());
+        const hasBom = bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+        preview.textContent = (hasBom ? '[starts with a UTF-8 byte order mark]\n' : '[no byte order mark]\n')
+          + new TextDecoder().decode(hasBom ? bytes.slice(3) : bytes);
+      }
+    });
+  </script>
+</body>
+</html>
