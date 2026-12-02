@@ -12,6 +12,9 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 - `comparison.html`: model comparison (task, request and success check
   published; results not added yet)
 - `log.html`: public build log
+- `judge.html`: judging test page for the model comparison (no tab; linked by address)
+- `attribution.html`: AI attribution statement (draft; teammate names to fill in,
+  group review not done yet)
 - `style.css`: shared blue and white style with tab navigation.
   Every page uses the same tabs; update all of them when adding a page.
 - Cloudflare Worker `task-to-steps`: sends app input to the Gemini API.
@@ -24,7 +27,7 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 - Spreadsheet download
 - Comparison results and conclusion
 - Limits note
-- AI attribution statement
+- Concepts page
 
 ## After every work session
 Update the public build log (log.html) with one entry containing:
@@ -37,6 +40,8 @@ Update the public build log (log.html) with one entry containing:
 
 ## Rules
 - Record only what actually happened. Never invent contributions or checks.
+- Name the specific person for each contribution. Write "the group" only when
+  everyone took part.
 - Mark anything untested as "not checked".
 - Keep failed checks in the log.
 - Never include API keys, private conversations, or personal data.
