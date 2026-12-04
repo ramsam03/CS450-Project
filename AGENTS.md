@@ -8,8 +8,10 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 ## Current setup
 - `index.html`: home page
 - `app.html`: the web app. Accepts typed text and .pdf, .txt or .md files,
-  shows the steps in a table, and downloads them as task-steps.csv using the
-  code from comparison run-04, unchanged
+  shows the steps in a table, and offers two downloads: .CSV Download
+  (task-steps.csv, the code from comparison run-04, unchanged) and
+  .XLSX Download (task-steps.xlsx, a formatted Excel file built in the
+  browser with ExcelJS)
 - `comparison.html`: model comparison (task, request, checks, results and
   conclusion published)
 - `log.html`: public build log
