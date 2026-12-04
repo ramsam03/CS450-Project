@@ -46,6 +46,7 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <div><button type="button" id="download">Download spreadsheet (.csv)</button></div>
   </section>
   </main>
   <script>
@@ -77,6 +78,54 @@
       }
     }
 
+    // From model comparison run-04, used unchanged. It passed all six checks on the Comparison page.
+    function downloadSteps(plan) {
+      const steps = (plan && Array.isArray(plan.steps)) ? plan.steps : [];
+
+      function cell(value) {
+        let text = value === null || value === undefined ? "" : String(value);
+
+        // Neutralize spreadsheet formulas: prefix a single quote so Excel treats it as text.
+        // (Also covers leading tab/carriage return, which some spreadsheets treat as formula triggers.)
+        if (/^[=+\-@\t\r]/.test(text)) {
+          text = "'" + text;
+        }
+
+        // Quote the cell and escape embedded double quotes.
+        return '"' + text.replace(/"/g, '""') + '"';
+      }
+
+      const rows = [["Step", "Action", "Details"].map(cell).join(",")];
+
+      steps.forEach(function (step, index) {
+        const s = step || {};
+        rows.push([index + 1, s.action, s.details].map(cell).join(","));
+      });
+
+      // CRLF row separators; leading BOM so Excel reads the file as UTF-8.
+      const csv = "\uFEFF" + rows.join("\r\n") + "\r\n";
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "task-steps.csv";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
+
+    let currentPlan = null;
+    document.getElementById('download').addEventListener('click', () => {
+      if (currentPlan) downloadSteps(currentPlan);
+    });
+
     // textContent shows AI output as plain text, never as HTML.
     function showSteps(plan) {
       document.getElementById('resultTitle').textContent = plan.title;
@@ -88,6 +137,7 @@
           row.insertCell().textContent = value;
         }
       });
+      currentPlan = plan;
       document.getElementById('result').hidden = false;
     }
 
