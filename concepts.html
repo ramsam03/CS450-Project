@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Concepts - Task to Steps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>Task to Steps</p>
+    <nav aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="app.html">Web app</a>
+      <a href="comparison.html">Comparison</a>
+      <a href="concepts.html" aria-current="page">Concepts</a>
+      <a href="log.html">Build log</a>
+      <span>Limits (soon)</span>
+      <a href="attribution.html">Attribution</a>
+    </nav>
+  </header>
+  <main>
+  <h1>Class Concepts</h1>
+  <p>Each concept below is named, explained in a sentence or two, and linked to where it shows up in our project. Session numbers refer to entries in the <a href="log.html">Build log</a>.</p>
+
+  <h2>Required concepts</h2>
+
+  <article>
+    <h3>1. Systematic model comparison (C2.7, C2.4, C2.5)</h3>
+    <p><strong>What it means:</strong> A fair comparison gives every model the same task and context in a fresh chat, writes the success check before any run, repeats each run, and judges the results without knowing which model produced them.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li><strong>Check written first:</strong> the request and six checks on the <a href="comparison.html">Comparison</a> page were first committed on November 30, 2026 at 8:39 p.m.; the runs happened on December 2 (Session 3).</li>
+      <li><strong>Same task, fresh chats, three repetitions:</strong> Jake pasted the identical request into a new chat three times each in Claude, ChatGPT and Gemini, for nine runs.</li>
+      <li><strong>Judging without model names:</strong> Jake shuffled the outputs into run-01 to run-09 and kept the key private. Luke judged every run on the same sample plan using our <a href="judge.html">judging test page</a> (Sessions 4 and 7).</li>
+      <li><strong>Bounded conclusion:</strong> all nine runs passed, so the Comparison page concludes only that this one task did not separate the three products, and lists the limits of that result.</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>2. Model versus product, and the five layers (C1.15)</h3>
+    <p><strong>What it means:</strong> The model is the AI system itself; the product is the app or service built around it. A lab makes the model, a host runs it, a product puts it in front of people, and an agent is a setup where the model takes actions with tools in a loop.</p>
+    <p><strong>Where we used it:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Layer</th><th>AI inside our app</th><th>AI that helped build the site</th></tr></thead>
+        <tbody>
+          <tr><td>Lab</td><td>Google</td><td>Anthropic</td></tr>
+          <tr><td>Model</td><td>gemini-3.8-flash, with gemini-3.5-flash-lite as backup</td><td>Claude Sonnet 5.5 and Claude Opus 5.5</td></tr>
+          <tr><td>Host</td><td>Google's Gemini API, reached through our Cloudflare Worker</td><td>Anthropic's servers</td></tr>
+          <tr><td>Product</td><td>Our Task to Steps web app</td><td>claude.ai</td></tr>
+          <tr><td>Agent</td><td>None: the app makes one request per click and takes no actions</td><td>Claude working with tools: downloading our repository, running browser tests and checking the live site</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Same product, different model:</strong> our chat with Claude switched from Claude Sonnet 5.5 to Claude Opus 5.5 midway through the project, while the product stayed claude.ai (Session 3).</li>
+      <li><strong>A product can hide its model:</strong> in the comparison, Gemini's free product ran on an "Auto" setting that did not show which model answered, while ChatGPT's free product named GPT-6 (<a href="comparison.html">Comparison</a>).</li>
+      <li>The <a href="attribution.html">Attribution</a> page lists every AI tool by lab, model, and host or product.</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>3. Statelessness and standing context (C1.11)</h3>
+    <p><strong>What it means:</strong> A model does not remember earlier chats. Each new session starts blank, so instructions that must last across sessions have to be supplied again, for example in a standing instruction file.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li><strong>The file:</strong> our AGENTS.md tells the coding agent what the project is, which files exist, and to update the build log after every work session with the same six fields. It is kept up to date as the project changes.</li>
+      <li><strong>Tested across sessions:</strong> in Session 5, a new Claude chat was given only AGENTS.md and the repository, and asked to draft the attribution page. Without being asked, it added a build log entry with every field AGENTS.md requires.</li>
+      <li><strong>Loading is not obeying:</strong> the same session also broke a rule we had not written down, crediting "the group" for work one person did. We added a rule to AGENTS.md to name each person. That chat may also not have been incognito, so memory could have helped.</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>4. Agents, turns and cycles (C1.18)</h3>
+    <p><strong>What it means:</strong> A turn is one request and one response. An agent works in cycles within and across turns: it takes an action with a tool, looks at the result, and decides what to do next. The build log records these as request, action, result and check.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li><strong>A full cycle in Session 2:</strong> request (connect the app to Gemini) → action (Claude wrote the Worker code) → result (the live app showed "The AI service returned an error") → check (Sam read the Worker logs: Gemini returned 503, model overloaded) → new action (Claude added a backup model) → check (the next try still failed, then passed with 6 steps).</li>
+      <li><strong>Repeated small cycles in Session 1:</strong> creating AGENTS.md took three check cycles: empty and misnamed, then still misnamed, then correct.</li>
+      <li><strong>Agent actions with tools:</strong> in Sessions 6 to 9, Claude downloaded the repository to compare files and used a browser to test the live site, then reported pass or fail.</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>5. Verify rather than trust the summary (C2.10)</h3>
+    <p><strong>What it means:</strong> An agent's report of what it did is a claim, not proof. Check the actual result: open the file, run the feature, compare against what was asked.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li><strong>Session 5:</strong> the new chat's summary said the attribution page was done. Checking its files confirmed its technical claims, but found the page credited "the group" for Sam's work and left out how much AI produced. Both were fixed before committing.</li>
+      <li><strong>Session 7:</strong> checking the repository history showed that a stalled upload had finished later and overwritten two files, removing the teammate names and a log entry. They were restored.</li>
+      <li><strong>Session 2:</strong> the claim that a backup model would fix the error did not hold on the first try.</li>
+      <li><strong>Sessions 3 and 4:</strong> committed files were compared with tested versions; one was missing a change and one paste was cut off near an emoji.</li>
+      <li><strong>The comparison:</strong> a model's claim that its code works was not accepted. Each run was tested on the <a href="judge.html">judging test page</a>.</li>
+    </ul>
+  </article>
+
+  <h2>Chosen concepts</h2>
+
+  <article>
+    <h3>6. A tested failure edge (C2.6)</h3>
+    <p><strong>What it means:</strong> Find where a system actually fails by testing it, then report that limit honestly instead of assuming it works.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li><strong>Service overload:</strong> on November 30 the live app failed when Gemini returned 503, "This model is currently experiencing high demand" (Session 2). The app now tries a backup model and tells visitors when the service is busy.</li>
+      <li><strong>Scanned documents:</strong> the app reads only selectable text in PDFs. An image-only PDF gets the message "No selectable text was found in that PDF. It may be a scan." (Session 1, tested in a headless browser).</li>
+      <li><strong>Input size:</strong> input over 30,000 characters is refused with a clear message (Session 2).</li>
+      <li>Owen's break-testing and the Limits page will add the edge we report as our main limit.</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>7. Attribution (C3.10)</h3>
+    <p><strong>What it means:</strong> Say which AI tools were used, for what, how much of the work they produced, and what people did and checked.</p>
+    <p><strong>Where we used it:</strong></p>
+    <ul>
+      <li>The <a href="attribution.html">Attribution</a> page lists each AI tool, its job, and a table of how much of each part of the project AI produced and what human oversight it had.</li>
+      <li>The first draft of that page, written by an agent, credited "the group" for work Sam did. A review caught it, the page now names each person, and AGENTS.md now requires it (Session 5).</li>
+      <li>Every build log entry names the tool and model used and who did what, including Jake's runs, Luke's judging and Owen's assignment.</li>
+      <li>Code from the comparison that we use on the site is attributed where it appears: the .CSV Download button uses run-04 unchanged, as the <a href="comparison.html">Comparison</a> page explains.</li>
+    </ul>
+  </article>
+  </main>
+</body>
+</html>
