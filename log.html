@@ -340,6 +340,38 @@
       <dd>Owen's limits note and the Limits page (due Monday, December 7); group review of the attribution and concepts pages.</dd>
     </dl>
   </article>
+      <article>
+    <h2>Session 11: December 4, 2026 (afternoon)</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Investigate a failed request in the live web app, review the build log before submission, and plan the remaining work.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat, using the built-in browser in the Claude desktop app on Sam's computer.</dd>
+
+      <dt>What came back</dt>
+      <dd>A diagnosis of the failed request, a review of this log for private data and unconfirmed claims, and this log entry.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Sam tested the live web app, saw the failure, retried it, and proposed that the free Gemini tier was overloaded. Claude sent a test request from the live site and reviewed the log. Sam asked Owen for his limits notes; no reply yet, and Sam plans to follow up in class on Monday, December 7. No teammate contributions this session.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Live web app request (Sam): failed with "Could not get a response from the step service. Try again." The app shows this when no usable reply arrives within 90 seconds.</li>
+          <li>Test request from the live site to the Worker (Claude, built-in browser): no reply after about 80 seconds; the test was stopped before it finished, so its result was not captured.</li>
+          <li>Retry of the live web app (Sam): passed; steps appeared.</li>
+          <li>Likely cause: a slow or overloaded Gemini free tier, consistent with the 503 "high demand" error in Session 2. Not confirmed: the Worker logs for this request were not captured, and whether free-tier requests get lower priority was not verified.</li>
+          <li>Build log review (Claude, script and reading): passed; no API keys, email addresses, phone numbers or links. "Key", "secret" and "password" appear only as the secret's name, the comparison's private key and password-protected PDFs. People are named by first name only, to show contributions.</li>
+          <li>Live concepts page (Claude, built-in browser): passed; seven concepts, and the Concepts tab appears on every page.</li>
+          <li>Not checked: the Excel file opened in Microsoft Excel; the five-layer descriptions against the course's definitions.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Owen's limits note and the Limits page; group review of the attribution and concepts pages (planned for Monday, December 7); individual reflections (due Sunday, December 13); exhibit script (planned for December 13).</dd>
+    </dl>
+  </article>
   </main>
 </body>
 </html>
