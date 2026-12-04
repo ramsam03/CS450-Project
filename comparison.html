@@ -20,7 +20,7 @@
   </header>
   <main>
   <h1>Model Comparison</h1>
-  <p><strong>Status:</strong> The task and success check were published on November 30, 2026, before any model was run. Results will be added after the runs.</p>
+  <p><strong>Status:</strong> The task and success check were published on November 30, 2026, before any model was run. The nine runs were done on December 2, 2026, and judged by December 4, 2026. Results are below.</p>
 
   <h2>Task</h2>
   <p>Ask each model to write the code for our app's spreadsheet download: a function that turns the generated steps into a CSV file.</p>
@@ -29,9 +29,9 @@
   <table>
     <thead><tr><th>Product</th><th>Lab</th><th>Model</th></tr></thead>
     <tbody>
-      <tr><td>Claude (free plan)</td><td>Anthropic</td><td>To be recorded at the time of the runs</td></tr>
-      <tr><td>ChatGPT (free plan)</td><td>OpenAI</td><td>To be recorded at the time of the runs</td></tr>
-      <tr><td>Gemini (free plan)</td><td>Google</td><td>To be recorded at the time of the runs</td></tr>
+      <tr><td>Claude (free plan)</td><td>Anthropic</td><td>Claude Sonnet 5.5</td></tr>
+      <tr><td>ChatGPT (free plan)</td><td>OpenAI</td><td>GPT-6</td></tr>
+      <tr><td>Gemini (free plan)</td><td>Google</td><td>"Auto" setting; the specific model was not shown</td></tr>
     </tbody>
   </table>
   <p>The product is the app we type into. The model is the AI system the product uses, which can change over time, so the exact model name is recorded for every run.</p>
@@ -77,10 +77,50 @@ Return only the code.</pre>
   </table>
 
   <h2>Results</h2>
-  <p>Not run yet.</p>
+  <p>All nine runs were done on December 2, 2026, between 10:00 and 11:00 a.m. Eastern. Individual run times were not recorded.</p>
+
+  <h3>By run (as judged, model names hidden)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Run</th><th>Judge's result</th></tr></thead>
+      <tbody>
+        <tr><td>run-01</td><td>Pass</td></tr>
+        <tr><td>run-02</td><td>Pass</td></tr>
+        <tr><td>run-03</td><td>Pass</td></tr>
+        <tr><td>run-04</td><td>Pass</td></tr>
+        <tr><td>run-05</td><td>Pass</td></tr>
+        <tr><td>run-06</td><td>Pass</td></tr>
+        <tr><td>run-07</td><td>Pass</td></tr>
+        <tr><td>run-08</td><td>Pass</td></tr>
+        <tr><td>run-09</td><td>Pass</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The judge recorded one overall result per run and the file each run produced on the <a href="judge.html">judging test page</a>. Separate results for each of the six checks, and the spreadsheet program used, were not recorded.</p>
+
+  <h3>By product</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Runs</th><th>Passed</th></tr></thead>
+      <tbody>
+        <tr><td>Claude (free plan)</td><td>Claude Sonnet 5.5</td><td>3</td><td>3 of 3</td></tr>
+        <tr><td>ChatGPT (free plan)</td><td>GPT-6</td><td>3</td><td>3 of 3</td></tr>
+        <tr><td>Gemini (free plan)</td><td>"Auto"; model not shown</td><td>3</td><td>3 of 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Because every run passed, each product passed 3 of 3 whichever shuffled label belongs to which product.</p>
+
+  <h3>What the files show</h3>
+  <ul>
+    <li>All nine files start with a UTF-8 byte order mark, the usual way to make Excel read accents and emoji correctly.</li>
+    <li>All nine put an apostrophe before text starting with =, +, - or @ (for example, '=1+1). The formula does not run, which is what check 6 asks, but Excel may show the apostrophe in the cell.</li>
+    <li>Some runs put quotes around every cell and others only where needed. Both are valid CSV.</li>
+  </ul>
 
   <h2>Conclusion</h2>
-  <p>Not written yet. It will apply only to this task, under these conditions, and will not claim which model is best in general.</p>
+  <p>On this one task, under these conditions (free plans, a new chat for every run, the same request, December 2, 2026), all nine runs from Claude, ChatGPT and Gemini passed the published checks, as reported by the judge. This task did not separate the three products.</p>
+  <p>Limits of this result: it covers one small, well-specified coding task; the per-check results were not recorded separately; Gemini's exact model is unknown; and the request and checks were drafted by Claude, one of the products compared. It does not show which model is better in general or on harder tasks.</p>
   </main>
 </body>
 </html>
