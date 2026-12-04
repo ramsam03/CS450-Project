@@ -251,6 +251,34 @@
       <dd>Spreadsheet download, Owen's limits note (due Monday, December 7), and the concepts page.</dd>
     </dl>
   </article>
+      <article>
+    <h2>Session 8: December 4, 2026</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Add the spreadsheet download button to the web app, and change the comparison page's wording about the judge's record.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat.</dd>
+
+      <dt>What came back</dt>
+      <dd>An updated app.html with a Download spreadsheet (.csv) button that uses the run-04 code unchanged; comparison.html with a section explaining why run-04 was chosen and reworded lines about the judge's record; an updated AGENTS.md; this log entry.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Sam asked for the download button and decided not to request further confirmation from Luke. Sam asked to remove the comparison page's line that per-check results were not recorded; Claude reworded it instead to say what Luke recorded, an overall result and the file for each run, and kept the limit in the conclusion. Claude chose run-04, added it to the app and tested it. Sam committed the files.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Live comparison, attribution and log pages from Session 7 (Claude, built-in browser): passed; the results, model names and teammate names show, and the log has all seven sessions.</li>
+          <li>Download button (Claude, headless browser, simulated step service): passed; hidden until steps appear, downloads task-steps.csv with a UTF-8 byte order mark, rows match the steps including a comma, quotes, a line break and accents, and text starting with = or @ gets an apostrophe. The button hides again after an error. No sideways scrolling at phone width.</li>
+          <li>Not checked: the download on the live site, and opening the file in Excel.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Owen's limits note (due Monday, December 7) and the concepts page.</dd>
+    </dl>
+  </article>
   </main>
 </body>
 </html>
