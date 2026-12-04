@@ -14,6 +14,8 @@ Course: CS 450 group project. Hosted on GitHub Pages.
   browser with ExcelJS)
 - `comparison.html`: model comparison (task, request, checks, results and
   conclusion published)
+- `concepts.html`: the five required class concepts and two chosen ones
+  (C2.6 tested failure edge, C3.10 attribution), each linked to evidence
 - `log.html`: public build log
 - `judge.html`: judging test page for the model comparison (no tab; linked by address)
 - `attribution.html`: AI attribution statement (group review not done yet)
@@ -27,7 +29,6 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 
 ## Not built yet
 - Limits note
-- Concepts page
 
 ## After every work session
 Update the public build log (log.html) with one entry containing:
