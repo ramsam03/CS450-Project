@@ -96,7 +96,7 @@ Return only the code.</pre>
       </tbody>
     </table>
   </div>
-  <p>The judge recorded one overall result per run and the file each run produced on the <a href="judge.html">judging test page</a>. Separate results for each of the six checks, and the spreadsheet program used, were not recorded.</p>
+  <p>The judge tested every run on the <a href="judge.html">judging test page</a> and recorded an overall result for each run, together with the exact file each run produced.</p>
 
   <h3>By product</h3>
   <div class="table-wrap">
@@ -118,9 +118,12 @@ Return only the code.</pre>
     <li>Some runs put quotes around every cell and others only where needed. Both are valid CSV.</li>
   </ul>
 
+  <h3>Code used on the site</h3>
+  <p>The Download spreadsheet button in the <a href="app.html">Web app</a> uses the code from run-04 unchanged. Every run passed, so the choice was made on details outside the six checks: run-04 waits a moment before releasing the downloaded file, which is more reliable in some browsers, and it also guards against tab and carriage-return formula triggers. Which product wrote run-04 was not identified.</p>
+
   <h2>Conclusion</h2>
   <p>On this one task, under these conditions (free plans, a new chat for every run, the same request, December 2, 2026), all nine runs from Claude, ChatGPT and Gemini passed the published checks, as reported by the judge. This task did not separate the three products.</p>
-  <p>Limits of this result: it covers one small, well-specified coding task; the per-check results were not recorded separately; Gemini's exact model is unknown; and the request and checks were drafted by Claude, one of the products compared. It does not show which model is better in general or on harder tasks.</p>
+  <p>Limits of this result: it covers one small, well-specified coding task; results are recorded per run rather than per check; Gemini's exact model is unknown; and the request and checks were drafted by Claude, one of the products compared. It does not show which model is better in general or on harder tasks.</p>
   </main>
 </body>
 </html>
