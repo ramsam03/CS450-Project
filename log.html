@@ -279,6 +279,37 @@
       <dd>Owen's limits note (due Monday, December 7) and the concepts page.</dd>
     </dl>
   </article>
+      <article>
+    <h2>Session 9: December 4, 2026</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Make the downloaded spreadsheet easier to read, add an Excel download, and rename the buttons to ".CSV Download" and ".XLSX Download".</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat.</dd>
+
+      <dt>What came back</dt>
+      <dd>An updated app.html with a second button that builds a formatted Excel file in the browser with ExcelJS (a free, open-source library): a title row, a bold blue header, set column widths, wrapped text, a frozen header and landscape printing. The CSV button keeps the run-04 code unchanged, with a new label. Updated AGENTS.md and comparison.html wording.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Sam tested the live CSV download, asked for an easier-to-read file and chose the button labels. Claude wrote and tested the Excel button. Sam committed the files.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Live CSV download (Sam): passed; the file downloaded and opened, but was hard to read because CSV cannot hold formatting.</li>
+          <li>Live CSV download (Claude, built-in browser, file captured without saving): passed; task-steps.csv with a UTF-8 byte order mark and rows matching the 3 steps shown.</li>
+          <li>Excel button (Claude, headless browser with a local copy of ExcelJS, simulated step service): passed; downloads task-steps.xlsx with the title, bold header, column widths, wrapped text and frozen header; "=1+1" is stored as text, not a formula; accents are intact.</li>
+          <li>Excel file appearance (Claude, rendered with LibreOffice): passed after one change; the first version printed the Details column on a second page and right-aligned the step numbers, so landscape fit-to-width printing and centered step numbers were added.</li>
+          <li>Excel library failing to load (Claude, simulated): passed; the app shows "The Excel file could not be created. Try the .CSV Download instead."</li>
+          <li>Not checked: the .XLSX Download on the live site, and the file opened in Microsoft Excel.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Owen's limits note (due Monday, December 7) and the concepts page.</dd>
+    </dl>
+  </article>
   </main>
 </body>
 </html>
