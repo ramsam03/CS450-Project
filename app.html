@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web App - Task to Steps</title>
   <link rel="stylesheet" href="style.css">
+  <style>#result button { margin-right: 0.5rem; }</style>
 </head>
 <body>
     <header>
@@ -46,7 +47,10 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <div><button type="button" id="download">Download spreadsheet (.csv)</button></div>
+    <div>
+      <button type="button" id="download">.CSV Download</button>
+      <button type="button" id="downloadXlsx">.XLSX Download</button>
+    </div>
   </section>
   </main>
   <script>
@@ -124,6 +128,80 @@
     let currentPlan = null;
     document.getElementById('download').addEventListener('click', () => {
       if (currentPlan) downloadSteps(currentPlan);
+    });
+
+    // ExcelJS is a free, open-source library for building Excel files in the browser.
+    // It is loaded only when the .XLSX button is clicked; nothing is uploaded.
+    const EXCELJS = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    function loadExcelJS() {
+      if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = EXCELJS;
+        script.onload = () => resolve(window.ExcelJS);
+        script.onerror = () => reject(new Error('ExcelJS did not load'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function downloadXlsx(plan) {
+      const ExcelJS = await loadExcelJS();
+      const book = new ExcelJS.Workbook();
+      const sheet = book.addWorksheet('Steps', { views: [{ state: 'frozen', ySplit: 2 }] });
+      sheet.columns = [{ width: 8 }, { width: 40 }, { width: 70 }];
+      // Prints on one page width, in landscape.
+      sheet.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+
+      sheet.mergeCells('A1:C1');
+      const title = sheet.getCell('A1');
+      title.value = String(plan.title || 'Steps');
+      title.font = { bold: true, size: 14, color: { argb: 'FF003591' } };
+      sheet.getRow(1).height = 24;
+
+      const header = sheet.getRow(2);
+      header.values = ['Step', 'Action', 'Details'];
+      header.eachCell(cell => {
+        cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF003591' } };
+        cell.alignment = { vertical: 'middle', horizontal: cell.col === 1 ? 'center' : 'left' };
+      });
+
+      // Values are written as text, never as formulas, so "=1+1" stays as typed.
+      plan.steps.forEach((step, index) => {
+        const row = sheet.addRow([index + 1, String(step.action ?? ''), String(step.details ?? '')]);
+        row.eachCell(cell => { cell.alignment = { wrapText: true, vertical: 'top' }; });
+        row.getCell(1).alignment = { horizontal: 'center', vertical: 'top' };
+        if (index % 2 === 1) {
+          row.eachCell(cell => {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEAF0FB' } };
+          });
+        }
+      });
+
+      const data = await book.xlsx.writeBuffer();
+      const blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'task-steps.xlsx';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const xlsxButton = document.getElementById('downloadXlsx');
+    xlsxButton.addEventListener('click', async () => {
+      if (!currentPlan || xlsxButton.disabled) return;
+      xlsxButton.disabled = true;
+      try {
+        await downloadXlsx(currentPlan);
+      } catch (error) {
+        status.textContent = 'The Excel file could not be created. Try the .CSV Download instead.';
+      } finally {
+        xlsxButton.disabled = false;
+      }
     });
 
     // textContent shows AI output as plain text, never as HTML.
