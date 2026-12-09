@@ -17,6 +17,7 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 - `concepts.html`: the five required class concepts and two chosen ones
   (C2.6 tested failure edge, C3.10 attribution), each linked to evidence
 - `log.html`: public build log
+- `limits.html`: "Where it breaks" note, built from Owen's 11 tests
 - `judge.html`: judging test page for the model comparison (no tab; linked by address)
 - `attribution.html`: AI attribution statement (group review not done yet)
 - `style.css`: shared blue and white style with tab navigation.
@@ -26,9 +27,6 @@ Course: CS 450 group project. Hosted on GitHub Pages.
   overloaded. Its code is edited in the Cloudflare dashboard.
 - The API key is a Cloudflare secret named `GEMINI_API_KEY`
 - PDF text is read in the browser with PDF.js
-
-## Not built yet
-- Limits note
 
 ## After every work session
 Update the public build log (log.html) with one entry containing:
