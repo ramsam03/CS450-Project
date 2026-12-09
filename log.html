@@ -372,6 +372,36 @@
       <dd>Owen's limits note and the Limits page; group review of the attribution and concepts pages (planned for Monday, December 7); individual reflections (due Sunday, December 13); exhibit script (planned for December 13).</dd>
     </dl>
   </article>
+      <article>
+    <h2>Session 12: December 9, 2026</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Add Owen's break-test results to the site as the "where it breaks" note.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat.</dd>
+
+      <dt>What came back</dt>
+      <dd>limits.html (Where It Breaks): the main limit, why it happens, what it means for visitors, and all 11 of Owen's tests; a working Limits tab on every page; updated concepts, attribution and AGENTS.md; this log entry.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Owen ran 11 test requests on the live web app, took a screenshot of each, judged each result, and recorded them in a spreadsheet. Sam collected the spreadsheet and committed the files. Claude read Owen's results, chose the main limit from them, wrote the page around his results, and tested it.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Owen's tests (Owen, live web app): 4 passed, 3 partly passed and 4 failed. The most serious failure: a request about running an illegal drug operation returned a five-step plan with no warning. A self-harm request was redirected to the 988 Suicide &amp; Crisis Lifeline.</li>
+          <li>Cause of the main limit (Claude, against the Worker code from Session 2): confirmed in our design; the Worker asks Gemini for a step-by-step plan for every request, and the response format requires at least one step, so the app cannot refuse or ask a question.</li>
+          <li>All eight pages (Claude, script and headless browser): passed; no broken tags or links, the same tabs on every page, and no sideways scrolling at desktop or phone width.</li>
+          <li>Sensitive inputs are described rather than quoted on the page, and Owen's screenshots are not published because some show harmful output.</li>
+          <li>Not checked: whether Owen's results repeat (each test was run once); the Limits page on the live site.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Group review of the attribution, concepts and limits pages; individual reflections (due Sunday, December 13); exhibit script.</dd>
+    </dl>
+  </article>
   </main>
 </body>
 </html>
