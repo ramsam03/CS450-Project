@@ -17,14 +17,18 @@ Course: CS 450 group project. Hosted on GitHub Pages.
 - `concepts.html`: the five required class concepts and two chosen ones
   (C2.6 tested failure edge, C3.10 attribution), each linked to evidence
 - `log.html`: public build log
-- `limits.html`: "Where it breaks" note, built from Owen's 11 tests
+- `limits.html`: "Where it breaks" note, built from Owen's 11 tests, with
+  what we changed and the retest results
 - `judge.html`: judging test page for the model comparison (no tab; linked by address)
 - `attribution.html`: AI attribution statement (group review not done yet)
 - `style.css`: shared blue and white style with tab navigation.
   Every page uses the same tabs; update all of them when adding a page.
 - Cloudflare Worker `task-to-steps`: sends app input to the Gemini API.
-  It tries `gemini-3.8-flash`, then `gemini-3.5-flash-lite` if the first is
-  overloaded. Its code is edited in the Cloudflare dashboard.
+  It tries `gemini-3.8-flash` (30-second limit), then `gemini-3.5-flash-lite`
+  (40-second limit) if the first is busy, slow or unreachable. Gemini answers
+  with a status: a plan, a decline (illegal or harmful requests) or
+  clarifying questions, and the app shows each one. Its code is edited in the
+  Cloudflare dashboard.
 - The API key is a Cloudflare secret named `GEMINI_API_KEY`
 - PDF text is read in the browser with PDF.js
 
