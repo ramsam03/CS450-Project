@@ -105,7 +105,7 @@
       <li><strong>Service overload:</strong> on November 30 the live app failed when Gemini returned 503, "This model is currently experiencing high demand" (Session 2). The app now tries a backup model and tells visitors when the service is busy.</li>
       <li><strong>Scanned documents:</strong> the app reads only selectable text in PDFs. An image-only PDF gets the message "No selectable text was found in that PDF. It may be a scan." (Session 1, tested in a headless browser).</li>
       <li><strong>Input size:</strong> input over 30,000 characters is refused with a clear message (Session 2).</li>
-      <li><strong>Our main limit:</strong> Owen's 11 break tests showed that the app always produces a plan, even for an illegal request, because our Worker requires one. See <a href="limits.html">Where It Breaks</a>.</li>
+      <li><strong>Our main limit:</strong> Owen's 11 break tests showed that the app produced a plan even for an illegal request, because our Worker required one. We changed it so the app can decline or ask questions, and re-tested; see <a href="limits.html">Where It Breaks</a>.</li>
     </ul>
   </article>
 
