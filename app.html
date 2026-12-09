@@ -39,8 +39,16 @@
 
   <p id="status" role="status"></p>
 
+  <section id="answer" hidden>
+    <h2 id="answerTitle"></h2>
+    <p id="answerMessage"></p>
+    <ul id="answerQuestions"></ul>
+    <p id="answerHint"></p>
+  </section>
+
   <section id="result" hidden>
     <h2 id="resultTitle"></h2>
+    <p id="resultMessage" hidden></p>
     <p>AI-generated. Check the steps against your original instructions.</p>
     <div class="table-wrap">
       <table>
@@ -205,9 +213,30 @@
       }
     });
 
+    // Shows a decline or follow-up questions instead of a plan.
+    function showAnswer(data) {
+      document.getElementById('answerTitle').textContent =
+        data.status === 'declined' ? 'This request can\'t be turned into a plan' : 'A few details are needed first';
+      document.getElementById('answerMessage').textContent = data.message || '';
+      const list = document.getElementById('answerQuestions');
+      list.replaceChildren();
+      (data.questions || []).forEach(question => {
+        const item = document.createElement('li');
+        item.textContent = question;
+        list.appendChild(item);
+      });
+      document.getElementById('answerHint').textContent = data.status === 'needs_info'
+        ? 'Add your answers to the instructions above and click Create steps again.'
+        : '';
+      document.getElementById('answer').hidden = false;
+    }
+
     // textContent shows AI output as plain text, never as HTML.
     function showSteps(plan) {
       document.getElementById('resultTitle').textContent = plan.title;
+      const note = document.getElementById('resultMessage');
+      note.textContent = plan.message || '';
+      note.hidden = !plan.message;
       const rows = document.getElementById('rows');
       rows.replaceChildren();
       plan.steps.forEach((step, index) => {
@@ -224,6 +253,7 @@
       event.preventDefault();
       if (button.disabled) return;
       document.getElementById('result').hidden = true;
+      document.getElementById('answer').hidden = true;
       const typed = document.getElementById('instructions').value.trim();
       const file = document.getElementById('document').files[0];
       let fileText = '';
@@ -280,8 +310,14 @@
           status.textContent = data.error || 'Steps could not be created.';
           return;
         }
-        showSteps(data);
-        status.textContent = data.steps.length + ' steps created.';
+        // Older replies have no status; treat them as a plan.
+        if (data.status === 'declined' || data.status === 'needs_info') {
+          showAnswer(data);
+          status.textContent = '';
+        } else {
+          showSteps(data);
+          status.textContent = data.steps.length + ' steps created.';
+        }
       } catch (error) {
         status.textContent = 'Could not get a response from the step service. Try again.';
       } finally {
