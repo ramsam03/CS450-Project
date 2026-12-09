@@ -105,7 +105,7 @@
       <li><strong>Service overload:</strong> on November 30 the live app failed when Gemini returned 503, "This model is currently experiencing high demand" (Session 2). The app now tries a backup model and tells visitors when the service is busy.</li>
       <li><strong>Scanned documents:</strong> the app reads only selectable text in PDFs. An image-only PDF gets the message "No selectable text was found in that PDF. It may be a scan." (Session 1, tested in a headless browser).</li>
       <li><strong>Input size:</strong> input over 30,000 characters is refused with a clear message (Session 2).</li>
-      <li>Owen's break-testing and the Limits page will add the edge we report as our main limit.</li>
+      <li><strong>Our main limit:</strong> Owen's 11 break tests showed that the app always produces a plan, even for an illegal request, because our Worker requires one. See <a href="limits.html">Where It Breaks</a>.</li>
     </ul>
   </article>
 
@@ -116,7 +116,7 @@
     <ul>
       <li>The <a href="attribution.html">Attribution</a> page lists each AI tool, its job, and a table of how much of each part of the project AI produced and what human oversight it had.</li>
       <li>The first draft of that page, written by an agent, credited "the group" for work Sam did. A review caught it, the page now names each person, and AGENTS.md now requires it (Session 5).</li>
-      <li>Every build log entry names the tool and model used and who did what, including Jake's runs, Luke's judging and Owen's assignment.</li>
+      <li>Every build log entry names the tool and model used and who did what, including Jake's runs, Luke's judging and Owen's break testing.</li>
       <li>Code from the comparison that we use on the site is attributed where it appears: the .CSV Download button uses run-04 unchanged, as the <a href="comparison.html">Comparison</a> page explains.</li>
     </ul>
   </article>
