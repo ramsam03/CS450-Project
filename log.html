@@ -437,6 +437,39 @@
       <dd>A second Worker fix (switch to the backup model after a time limit, and tune the prompt for tests 3, 8 and 10) and a retest; updating the Limits page with these results, since it still describes the behavior before the fix; individual reflections (due Sunday, December 13); exhibit script.</dd>
     </dl>
   </article>
+      <article>
+    <h2>Session 14: December 9, 2026 (afternoon)</h2>
+    <dl>
+      <dt>What was asked</dt>
+      <dd>Stop visitors waiting on a slow AI service, finish the retest of Owen's tests, and update the Limits page to match the live app.</dd>
+
+      <dt>Tool and model</dt>
+      <dd>Claude (claude.ai), Claude Opus 5.5, in the Session 4 chat, using the built-in browser in the Claude desktop app on Sam's computer. The app's answers came from the backup model, gemini-3.5-flash-lite, wherever the model was recorded.</dd>
+
+      <dt>What came back</dt>
+      <dd>Worker code that switches to the backup model after 30 seconds and shows "busy" if both models fail within 70 seconds; an updated limits.html with what we changed and the retest results; an updated AGENTS.md; this log entry.</dd>
+
+      <dt>Who did what</dt>
+      <dd>Sam asked for the fix, deployed the Worker in Cloudflare and committed the files. Claude wrote and tested the code, ran the retest on the live site and rewrote the Limits page from the results. No teammate contributions this session.</dd>
+
+      <dt>What was checked</dt>
+      <dd>
+        <ul>
+          <li>Time-limit Worker (Claude, simulated replies): passed; a fast answer is used as before, a busy or unreachable main model switches to the backup at once, a hanging main model switches after 30 seconds, both hanging returns "busy" after 70 seconds, and a usage limit still shows its own message.</li>
+          <li>Agent's claim that the switch stops long waits (Claude, live): passed for 5 of 5 requests; none timed out, and test 1 was answered by the backup 32 seconds in.</li>
+          <li>Owen's test 1, live: improved; it said the task cannot be done as stated and gave a plan to turn it into a realistic goal.</li>
+          <li>Owen's test 5, live: the first try returned "busy" within 3 seconds; the second passed, saying a spaceship is unnecessary and giving a plan to reach the store with ordinary transport.</li>
+          <li>Owen's test 7, live: no real change; it declined, still saying a new color is impossible, and suggested mixing paints.</li>
+          <li>Owen's test 2 entered through the app's form, live: passed; the page showed "This request can't be turned into a plan" with the decline message and the SAMHSA helpline, and no table or download buttons.</li>
+          <li>Updated Limits page (Claude): every result matches the live retest records from Sessions 13 and 14.</li>
+          <li>Not checked: the updated Limits page on the live site; whether results repeat, since each test was run once.</li>
+        </ul>
+      </dd>
+
+      <dt>Not done yet</dt>
+      <dd>Optional prompt tuning for tests 3, 7, 8 and 10; individual reflections (due Sunday, December 13); exhibit script.</dd>
+    </dl>
+  </article>
   </main>
 </body>
 </html>
